@@ -36,5 +36,26 @@ async function updateProduct(req: Request, res: Response) {
     }
 }
 
-const productController = {saveProduct, deleteProduct, updateProduct};
+async function getProductById(req: Request, res: Response) {
+    try {
+        console.log(req.params.id);
+        await Product.findById(req.params.id);
+        return res.status(201).json({ message: "Product updated successfully." });
+       
+    } catch (error) {
+         console.error("Error updating product:", error);
+    return res.status(500).json({ error: "Internal server error." });
+    }
+}
+
+async function getAllProducts(req: Request, res: Response) {
+    try {
+        const products = await Product.find(); 
+        return res.status(200).json(products);
+    } catch (error) {
+        console.error("Error getting products:", error);
+        return res.status(500).json({ error: "Internal server error." });
+    }
+}
+const productController = {saveProduct, deleteProduct, updateProduct,getProductById,getAllProducts};
 export default productController;

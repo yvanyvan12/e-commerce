@@ -1,14 +1,16 @@
 import express from "express"
-import productRouter from "./src/routes/productRoutes"
+import productRouter from "./routes/productRoutes"
+import cartRouter from "./routes/cartroutes"
+import orderRouter from "./routes/orderRoutes" 
 import mongoose from "mongoose"
-const port = 7000
+const port = 3000
 const app = express()
 app.use(express.json())
 
 
 
 
-mongoose.connect("mongodb+srv://Julie:Bazera@cluster0.mkw79iu.mongodb.net/e-commerce")
+mongoose.connect("mongodb+srv://yvanyvan0788_db_user:6eD4IrY6K8qgGmEi@cluster0.0bs7vij.mongodb.net/")
   .then(()=>{
     console.log("well connected")
      app.listen(port ,()=>{
@@ -21,6 +23,8 @@ mongoose.connect("mongodb+srv://Julie:Bazera@cluster0.mkw79iu.mongodb.net/e-comm
   })
 
   app.use("/products",productRouter)
+  app.use("/cart", cartRouter)  
+  app.use("/order", orderRouter)  
 
 
 
